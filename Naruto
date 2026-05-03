@@ -1,0 +1,346 @@
+```react
+import React, { useState, useEffect } from 'react';
+import { 
+  User, 
+  Briefcase, 
+  GraduationCap, 
+  Mail, 
+  Github, 
+  Linkedin, 
+  ExternalLink, 
+  Code, 
+  Award,
+  ChevronDown,
+  Menu,
+  X
+} from 'lucide-react';
+
+/**
+ * COLOR PALETTE REFERENCE:
+ * Primary Dark: #080616
+ * Deep Navy: #1A1953
+ * Royal Blue: #162E93
+ * Electric Blue: #2F2FE4
+ */
+
+const App = () => {
+  const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Handle scroll effects
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+      
+      // Basic scroll spy logic
+      const sections = ['home', 'about', 'experience', 'education', 'contact'];
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            setActiveSection(section);
+          }
+        }
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Experience', id: 'experience' },
+    { name: 'Education', id: 'education' },
+    { name: 'Contact', id: 'contact' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#080616] text-white font-sans selection:bg-[#2F2FE4] selection:text-white">
+      {/* Navigation */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-[#080616]/90 backdrop-blur-md py-4 border-b border-[#1A1953]' : 'bg-transparent py-6'}`}>
+        <div className="container mx-auto px-6 flex justify-between items-center">
+          <div className="text-2xl font-bold tracking-tighter">
+            <span className="text-[#2F2FE4]">NARUTO</span>
+            <span className="text-white">.</span>
+          </div>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex space-x-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className={`text-sm font-medium transition-colors hover:text-[#2F2FE4] ${activeSection === link.id ? 'text-[#2F2FE4]' : 'text-gray-400'}`}
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile Toggle */}
+          <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-[#1A1953] border-b border-[#2F2FE4] animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="flex flex-col p-6 space-y-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-lg font-medium"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#162E93] rounded-full filter blur-[120px] opacity-20"></div>
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-[#2F2FE4] rounded-full filter blur-[120px] opacity-20"></div>
+
+        <div className="container mx-auto px-6 text-center z-10">
+          <div className="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wider text-[#2F2FE4] uppercase bg-[#2F2FE4]/10 rounded-full border border-[#2F2FE4]/20 animate-bounce">
+            Available for New Projects
+          </div>
+          <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tight leading-none">
+            I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#162E93] via-[#2F2FE4] to-white">Naruto</span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl mb-10 leading-relaxed">
+            Professional Full-Stack Developer & UI Designer dedicated to building high-performance 
+            web experiences with a focus on visual excellence.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#experience" className="px-8 py-4 bg-[#2F2FE4] hover:bg-[#162E93] text-white rounded-xl font-bold transition-all transform hover:scale-105 shadow-lg shadow-[#2F2FE4]/20">
+              View My Work
+            </a>
+            <a href="#contact" className="px-8 py-4 bg-transparent border border-[#1A1953] hover:border-[#2F2FE4] text-white rounded-xl font-bold transition-all">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+          <ChevronDown size={32} />
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 bg-[#080616]">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div className="relative group">
+              <div className="absolute -inset-4 bg-gradient-to-r from-[#162E93] to-[#2F2FE4] rounded-2xl opacity-20 group-hover:opacity-40 transition duration-500 blur-xl"></div>
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-[#1A1953] bg-[#1A1953]/30 flex items-center justify-center">
+                {/* Fallback for Avatar using initials/SVG */}
+                <User size={120} className="text-[#2F2FE4]/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080616] to-transparent"></div>
+                <div className="absolute bottom-6 left-6">
+                    <p className="text-2xl font-bold">Naruto</p>
+                    <p className="text-gray-400">Lead Systems Architect</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-4xl font-bold mb-6 flex items-center gap-3">
+                <span className="w-12 h-1 bg-[#2F2FE4] rounded-full"></span>
+                About Me
+              </h2>
+              <p className="text-gray-400 text-lg mb-6 leading-relaxed">
+                With over 5 years of experience in the digital space, I specialize in transforming complex problems into elegant, user-centric solutions. My approach combines technical rigor with artistic intuition.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-6 mb-8">
+                <div className="p-4 rounded-xl bg-[#1A1953]/20 border border-[#1A1953]">
+                  <div className="text-[#2F2FE4] mb-2"><Code size={24}/></div>
+                  <h4 className="font-bold mb-1">Development</h4>
+                  <p className="text-xs text-gray-500">React, Node, Python</p>
+                </div>
+                <div className="p-4 rounded-xl bg-[#1A1953]/20 border border-[#1A1953]">
+                  <div className="text-[#2F2FE4] mb-2"><Award size={24}/></div>
+                  <h4 className="font-bold mb-1">UI Design</h4>
+                  <p className="text-xs text-gray-500">Figma, Adobe XD</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <a href="#" className="p-3 bg-[#1A1953] hover:bg-[#2F2FE4] rounded-lg transition-colors"><Github size={20}/></a>
+                <a href="#" className="p-3 bg-[#1A1953] hover:bg-[#2F2FE4] rounded-lg transition-colors"><Linkedin size={20}/></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-24 bg-[#080616] relative">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl font-bold mb-16 text-center">Work Experience</h2>
+          
+          <div className="max-w-4xl mx-auto space-y-8">
+            {[
+              {
+                title: "Senior Software Engineer",
+                company: "Tech Global Solutions",
+                period: "2021 - Present",
+                desc: "Leading a team of 10 developers in building scalable microservices and high-performance cloud applications."
+              },
+              {
+                title: "Full Stack Developer",
+                company: "Innovative Web Agency",
+                period: "2018 - 2021",
+                desc: "Developed custom e-commerce platforms and interactive dashboards for Fortune 500 clients."
+              },
+              {
+                title: "Junior Web Developer",
+                company: "StartUp Inc.",
+                period: "2016 - 2018",
+                desc: "Focused on front-end optimization and responsive design implementations using modern frameworks."
+              }
+            ].map((exp, idx) => (
+              <div key={idx} className="relative pl-8 md:pl-0">
+                {/* Timeline Line */}
+                <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#2F2FE4] to-transparent -translate-x-1/2 opacity-30"></div>
+                
+                <div className={`flex flex-col md:flex-row items-center gap-8 ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
+                  <div className="md:w-1/2">
+                    <div className="p-8 rounded-2xl bg-[#1A1953]/20 border border-[#1A1953] hover:border-[#2F2FE4] transition-all group">
+                      <span className="text-[#2F2FE4] font-mono text-sm font-bold block mb-2">{exp.period}</span>
+                      <h3 className="text-2xl font-bold mb-2 group-hover:text-[#2F2FE4] transition-colors">{exp.title}</h3>
+                      <p className="text-gray-300 font-medium mb-4">{exp.company}</p>
+                      <p className="text-gray-400 text-sm leading-relaxed">{exp.desc}</p>
+                    </div>
+                  </div>
+                  
+                  {/* Timeline Dot */}
+                  <div className="absolute left-0 md:left-1/2 top-8 md:top-1/2 -translate-y-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-[#2F2FE4] shadow-[0_0_15px_#2F2FE4] z-10"></div>
+                  
+                  <div className="md:w-1/2"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Education Section */}
+      <section id="education" className="py-24 bg-[#1A1953]/10">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-12 flex items-center gap-4">
+              <GraduationCap className="text-[#2F2FE4]" size={40} />
+              Academic Qualification
+            </h2>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="p-10 rounded-3xl bg-gradient-to-br from-[#1A1953]/40 to-transparent border border-[#1A1953]">
+                <h3 className="text-xl font-bold mb-2">Master of Computer Science</h3>
+                <p className="text-[#2F2FE4] font-semibold mb-4">University of Technology</p>
+                <p className="text-gray-400 text-sm">Specialized in Artificial Intelligence and Cloud Computing. Graduated with Honors.</p>
+              </div>
+              <div className="p-10 rounded-3xl bg-gradient-to-br from-[#1A1953]/40 to-transparent border border-[#1A1953]">
+                <h3 className="text-xl font-bold mb-2">Bachelor of Information Technology</h3>
+                <p className="text-[#2F2FE4] font-semibold mb-4">State Design Academy</p>
+                <p className="text-gray-400 text-sm">Focus on Web Engineering and Human-Computer Interaction.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-24 bg-[#080616]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#1A1953] to-[#162E93] p-12 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#2F2FE4] filter blur-[100px] opacity-20"></div>
+            
+            <div className="grid md:grid-cols-2 gap-12 relative z-10">
+              <div>
+                <h2 className="text-4xl font-bold mb-6">Let's work together</h2>
+                <p className="text-gray-300 mb-8">
+                  Have a vision for a project? I'm currently accepting new freelance opportunities and full-time positions.
+                </p>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#2F2FE4]">
+                      <Mail size={20} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">Email Me</p>
+                      <p className="text-lg font-medium">hello@naruto.dev</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-[#2F2FE4]">
+                      <Briefcase size={20} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">Freelance</p>
+                      <p className="text-lg font-medium">Available for hire</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+                <input 
+                  type="text" 
+                  placeholder="Your Name" 
+                  className="w-full p-4 rounded-xl bg-black/20 border border-white/10 focus:border-[#2F2FE4] outline-none transition-all"
+                />
+                <input 
+                  type="email" 
+                  placeholder="Your Email" 
+                  className="w-full p-4 rounded-xl bg-black/20 border border-white/10 focus:border-[#2F2FE4] outline-none transition-all"
+                />
+                <textarea 
+                  placeholder="Project details..." 
+                  rows="4"
+                  className="w-full p-4 rounded-xl bg-black/20 border border-white/10 focus:border-[#2F2FE4] outline-none transition-all"
+                ></textarea>
+                <button className="w-full py-4 bg-white text-[#162E93] rounded-xl font-bold hover:bg-[#2F2FE4] hover:text-white transition-all transform hover:translate-y-[-2px]">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 border-t border-[#1A1953]">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="text-xl font-bold">
+            <span className="text-[#2F2FE4]">NARUTO</span>.
+          </div>
+          <p className="text-gray-500 text-sm">
+            © {new Date().getFullYear()} Naruto Design. Built with precision and passion.
+          </p>
+          <div className="flex gap-6">
+            <a href="#" className="text-gray-400 hover:text-white transition-colors">Twitter</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors">Dribbble</a>
+            <a href="#" className="text-gray-400 hover:text-white transition-colors">Behance</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+
+```
